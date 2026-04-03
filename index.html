@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liberties Digital Marketing Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#042C53;
+  --navy-mid:#0C447C;
+  --navy-lt:#185FA5;
+  --navy-pale:#E6F1FB;
+  --gold:#C9933A;
+  --gold-lt:#F5E6C8;
+  --gold-pale:#fdf6e9;
+  --white:#ffffff;
+  --off:#f8f7f4;
+  --text:#1a1a2e;
+  --muted:#5a5a7a;
+  --border:#e2e0da;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);min-height:100vh}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,44,83,0.97);backdrop-filter:blur(8px);padding:.7rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,147,58,0.3)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);letter-spacing:.02em}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{background:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,147,58,0.12) 0%,transparent 65%)}
+.hero-inner{max-width:780px;position:relative;z-index:1}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;opacity:.9}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);color:var(--white);line-height:1.15;margin-bottom:1rem}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:2.5rem;max-width:560px;margin-left:auto;margin-right:auto}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-bottom:2.5rem}
+.badge{padding:.4rem 1rem;border-radius:20px;font-size:.72rem;font-weight:500;letter-spacing:.04em}
+.badge-gold{background:rgba(201,147,58,0.15);color:var(--gold);border:1px solid rgba(201,147,58,0.4)}
+.badge-white{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.15)}
+.badge-urgent{background:rgba(216,90,48,0.2);color:#F0997B;border:1px solid rgba(216,90,48,0.4)}
+.hero-deadline{background:rgba(201,147,58,0.1);border:1px solid rgba(201,147,58,0.3);border-radius:12px;padding:1rem 1.5rem;display:inline-flex;flex-direction:column;gap:.3rem}
+.deadline-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,0.5)}
+.deadline-val{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold)}
+
+/* SECTION BASE */
+section{padding:4rem 2rem}
+.container{max-width:1000px;margin:0 auto}
+.section-eyebrow{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;font-weight:500}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);margin-bottom:.5rem;line-height:1.25}
+.section-sub{font-size:.88rem;color:var(--muted);line-height:1.7;max-width:560px;margin-bottom:2.5rem}
+
+/* ALERT BANNER */
+.alert-banner{background:var(--navy);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:1rem 1.25rem;margin-bottom:2rem;display:flex;align-items:flex-start;gap:.85rem}
+.alert-icon{font-size:1rem;margin-top:.1rem}
+.alert-title{font-size:.82rem;font-weight:500;color:var(--gold);margin-bottom:.2rem}
+.alert-desc{font-size:.75rem;color:rgba(255,255,255,0.7);line-height:1.5}
+
+/* METRICS ROW */
+.metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:3rem}
+.metric-card{background:var(--white);border-radius:12px;padding:1.25rem 1.5rem;border:1px solid var(--border);position:relative;overflow:hidden}
+.metric-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.metric-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem}
+.metric-val{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--navy);line-height:1}
+.metric-val.gold{color:var(--gold)}
+.metric-val.coral{color:#D85A30}
+.metric-note{font-size:.68rem;color:var(--muted);margin-top:.35rem}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:.5rem;top:.5rem;bottom:.5rem;width:1.5px;background:linear-gradient(to bottom,var(--gold),var(--navy-pale))}
+.tl-item{position:relative;margin-bottom:1.75rem;padding-left:.75rem}
+.tl-dot{position:absolute;left:-1.75rem;top:.3rem;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);background:var(--white)}
+.tl-dot.now{background:var(--gold);box-shadow:0 0 0 4px rgba(201,147,58,0.2)}
+.tl-dot.future{background:var(--white);border-color:var(--border)}
+.tl-month{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:.2rem;font-weight:500}
+.tl-title{font-size:.92rem;font-weight:500;color:var(--navy);margin-bottom:.2rem}
+.tl-desc{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:.3rem}
+.tl-income{font-size:.75rem;font-weight:500;color:#1D9E75}
+.tl-special{font-size:.75rem;font-weight:500;color:#D85A30}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.team-card{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.team-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(4,44,83,0.1)}
+.team-card-top{padding:1.25rem 1.25rem .85rem;border-bottom:1px solid var(--border)}
+.team-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:500;margin-bottom:.75rem}
+.av-founder{background:var(--gold-lt);color:#633806}
+.av-ph{background:#E1F5EE;color:#085041}
+.av-au{background:var(--navy-pale);color:var(--navy)}
+.team-name{font-size:.95rem;font-weight:500;color:var(--navy);margin-bottom:.15rem}
+.team-role{font-size:.72rem;color:var(--muted);line-height:1.4;margin-bottom:.5rem}
+.team-region{font-size:.63rem;font-weight:500;padding:.18rem .55rem;border-radius:10px;display:inline-block}
+.tr-ph{background:#E1F5EE;color:#085041}
+.tr-au{background:var(--navy-pale);color:var(--navy-mid)}
+.tr-all{background:var(--gold-lt);color:#633806}
+.team-card-body{padding:.85rem 1.25rem}
+.team-tasks{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.team-tasks li{font-size:.74rem;color:var(--text);line-height:1.5;padding-left:.9rem;position:relative}
+.team-tasks li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:.7rem}
+
+/* PACKAGES */
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.pkg-card{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:1.5rem;transition:transform .2s}
+.pkg-card:hover{transform:translateY(-2px)}
+.pkg-card.featured{border-color:var(--gold);border-width:1.5px;position:relative}
+.pkg-featured-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--white);font-size:.62rem;font-weight:500;padding:.2rem .75rem;border-radius:0 0 8px 8px;letter-spacing:.04em;white-space:nowrap}
+.pkg-name{font-size:.82rem;font-weight:500;color:var(--navy);margin-bottom:.35rem;margin-top:.5rem}
+.pkg-price{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);margin-bottom:.25rem}
+.pkg-delivery{font-size:.68rem;color:var(--muted);margin-bottom:.85rem}
+.pkg-items{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.pkg-items li{font-size:.74rem;color:var(--text);line-height:1.5;padding-left:.9rem;position:relative}
+.pkg-items li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-size:.65rem;font-weight:700}
+
+/* MARKETS */
+.markets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem}
+.market-card{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:1rem 1.1rem}
+.market-card.priority{border-color:rgba(201,147,58,0.5);background:var(--gold-pale)}
+.market-flag{font-size:1.3rem;margin-bottom:.5rem}
+.market-name{font-size:.85rem;font-weight:500;color:var(--navy);margin-bottom:.2rem}
+.market-note{font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:.4rem}
+.market-tag{font-size:.62rem;font-weight:500;padding:.15rem .5rem;border-radius:8px;display:inline-block}
+.mt-now{background:#E1F5EE;color:#085041}
+.mt-soon{background:var(--navy-pale);color:var(--navy-mid)}
+.mt-later{background:var(--gold-lt);color:#633806}
+.mt-priority{background:rgba(216,90,48,0.15);color:#712B13}
+
+/* INCOME TABLE */
+.income-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+.income-table th{background:var(--navy);color:rgba(255,255,255,0.85);font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;padding:.85rem 1rem;text-align:left}
+.income-table td{padding:.85rem 1rem;font-size:.8rem;border-bottom:1px solid var(--border);color:var(--text)}
+.income-table tr:last-child td{border-bottom:none}
+.income-table tr:hover td{background:var(--off)}
+.income-table .month{font-weight:500;color:var(--navy)}
+.income-table .ph-val{color:#1D9E75;font-weight:500}
+.income-table .au-val{color:var(--navy-lt);font-weight:500}
+.income-table .total-val{color:var(--gold);font-weight:500;font-family:'Playfair Display',serif;font-size:.9rem}
+.income-table .usd-val{color:var(--muted);font-size:.75rem}
+.income-table .highlight td{background:var(--gold-pale)}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.85rem}
+.tool-card{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:.9rem 1.1rem;display:flex;gap:.75rem;align-items:flex-start}
+.tool-icon{width:36px;height:36px;min-width:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:500}
+.ti-free{background:#E1F5EE;color:#085041}
+.ti-paid{background:var(--gold-lt);color:#633806}
+.ti-blue{background:var(--navy-pale);color:var(--navy-mid)}
+.tool-info{}
+.tool-name{font-size:.82rem;font-weight:500;color:var(--navy);margin-bottom:.12rem}
+.tool-desc{font-size:.72rem;color:var(--muted);line-height:1.5}
+.tool-cost{font-size:.65rem;font-weight:500;margin-top:.25rem;padding:.1rem .4rem;border-radius:6px;display:inline-block}
+.tc-free{background:#E1F5EE;color:#085041}
+.tc-paid{background:var(--gold-lt);color:#633806}
+
+/* VISA SECTION */
+.visa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.visa-card{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:1.5rem;position:relative;overflow:hidden}
+.visa-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.visa-card.armenia::before{background:linear-gradient(90deg,#D90012,#0033A0,#F2A800)}
+.visa-card.spain::before{background:linear-gradient(90deg,#c60b1e,#ffc400,#c60b1e)}
+.visa-flag{font-size:1.8rem;margin-bottom:.75rem}
+.visa-name{font-size:.95rem;font-weight:500;color:var(--navy);margin-bottom:.2rem}
+.visa-type{font-size:.72rem;color:var(--muted);margin-bottom:1rem}
+.visa-req-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:.5rem;font-weight:500}
+.visa-reqs{list-style:none;display:flex;flex-direction:column;gap:.3rem;margin-bottom:1rem}
+.visa-reqs li{font-size:.76rem;color:var(--text);line-height:1.5;padding-left:.9rem;position:relative}
+.visa-reqs li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:.7rem}
+.visa-deadline{background:var(--off);border-radius:8px;padding:.6rem .85rem;display:flex;justify-content:space-between;align-items:center}
+.vd-label{font-size:.68rem;color:var(--muted)}
+.vd-val{font-size:.82rem;font-weight:500;color:var(--navy)}
+
+/* FOOTER */
+footer{background:var(--navy);padding:2.5rem 2rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.4rem}
+.footer-tag{font-size:.75rem;color:rgba(255,255,255,0.45);margin-bottom:1rem}
+.footer-mission{font-size:.78rem;color:rgba(255,255,255,0.6);line-height:1.8;max-width:500px;margin:0 auto 1.25rem}
+.footer-note{font-size:.68rem;color:rgba(255,255,255,0.3);letter-spacing:.04em}
+
+/* DIVIDER */
+.gold-divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 3rem;max-width:200px}
+
+/* ALT BG */
+.bg-navy{background:var(--navy)}
+.bg-navy .section-title{color:var(--white)}
+.bg-navy .section-sub{color:rgba(255,255,255,0.55)}
+.bg-navy .section-eyebrow{color:var(--gold)}
+.bg-off{background:var(--off)}
+.bg-white{background:var(--white)}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  nav{padding:.7rem 1rem}
+  .nav-links{gap:1rem}
+  section{padding:3rem 1.25rem}
+  .hero{padding:5rem 1.25rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Liberties Digital</div>
+  <div class="nav-links">
+    <a href="#mission">Mission</a>
+    <a href="#team">Team</a>
+    <a href="#services">Services</a>
+    <a href="#markets">Markets</a>
+    <a href="#income">Income</a>
+    <a href="#visas">Visas</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Family · Philippines & Australia · Est. 2026</div>
+    <h1 class="hero-title">Liberties Digital<br><em>Marketing Solutions</em></h1>
+    <p class="hero-sub">Helping local businesses get found online — from Tagaytay to the world.</p>
+    <div class="hero-badges">
+      <span class="badge badge-gold">🇵🇭 Philippines Branch</span>
+      <span class="badge badge-white">🇦🇺 Australia Branch</span>
+      <span class="badge badge-white">🌍 International Expansion</span>
+      <span class="badge badge-urgent">⏰ Armenia deadline: Nov 2026</span>
+    </div>
+    <div class="hero-deadline">
+      <span class="deadline-label">Combined income target by October 2026</span>
+      <span class="deadline-val">₱172,000+/month &nbsp;·&nbsp; ~$3,000 USD &nbsp;·&nbsp; AUD $1,800+</span>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="bg-white" id="mission">
+  <div class="container">
+    <div class="section-eyebrow">Our mission</div>
+    <h2 class="section-title">What we do & why</h2>
+    <p class="section-sub">We help small tourism and local businesses get found on Google — through profile optimization, local SEO, reputation management, and simple high-converting websites. We are a family-run digital agency operating across the Philippines and Australia, with international expansion into Eastern Europe and Southeast Asia.</p>
+
+    <div class="alert-banner">
+      <div class="alert-icon">🚨</div>
+      <div>
+        <div class="alert-title">April priority — first client by April 18</div>
+        <div class="alert-desc">Rent due April 20. Gap to cover: ₱33,000. One Starter Package client covers this and pays for all our tools.</div>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">First client target</div>
+        <div class="metric-val coral">Apr 18</div>
+        <div class="metric-note">Tagaytay walk-in</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Month 1 income</div>
+        <div class="metric-val gold">₱20k</div>
+        <div class="metric-note">1–2 local clients</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">October target</div>
+        <div class="metric-val">₱172k</div>
+        <div class="metric-note">PH + AU combined</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Startup cost</div>
+        <div class="metric-val gold">₱1,700</div>
+        <div class="metric-note">Carrd + domain only</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">AU setup cost</div>
+        <div class="metric-val">AUD $45</div>
+        <div class="metric-note">ABN free, name =$45</div>
+      </div>
+    </div>
+
+    <div class="section-eyebrow" style="margin-top:1rem">Roadmap</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:1.5rem">The path to Armenia & Spain</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot now"></div>
+        <div class="tl-month">Now · April 2026</div>
+        <div class="tl-title">Start local — Tagaytay</div>
+        <div class="tl-desc">Google Business + Carrd websites for cafés, B&Bs, spas. Walk-in free audit as door opener.</div>
+        <div class="tl-income">Target: ₱5,000–₱20,000/mo</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot future"></div>
+        <div class="tl-month">Month 2–3 · June 2026</div>
+        <div class="tl-title">Nationwide PH + AU branch opens</div>
+        <div class="tl-desc">Baguio, Siargao, Palawan remotely. David closes first AU clients. ABN active.</div>
+        <div class="tl-income">Target: ₱60,000–₱120,000/mo combined</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot future"></div>
+        <div class="tl-month">Month 4–6 · August 2026</div>
+        <div class="tl-title">International expansion</div>
+        <div class="tl-desc">Eastern Europe — Armenia, Georgia, Albania. Southeast Asia via Jasmine. Kids running accounts independently.</div>
+        <div class="tl-income">Target: ₱120,000–₱200,000/mo combined</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot future"></div>
+        <div class="tl-month">October 2026</div>
+        <div class="tl-title">Armenia-ready income</div>
+        <div class="tl-desc">Stable $3,000 USD/month across both branches. Business registration active in PH + AU.</div>
+        <div class="tl-special">Goal: ₱172,000+/mo = visa application ready</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot future"></div>
+        <div class="tl-month">November 2026</div>
+        <div class="tl-title">🇦🇲 Armenia temporary business residency</div>
+        <div class="tl-desc">Active business + proof of operation. File application. Begin settling pathway.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot future"></div>
+        <div class="tl-month">2027</div>
+        <div class="tl-title">🇪🇸 Spain Digital Nomad Visa</div>
+        <div class="tl-desc">Stable €3,000+/month (minimum €2,849 required for single applicant). Portfolio + income history supports application.</div>
+        <div class="tl-special">Recommended: show €3,000+/mo for smooth approval</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="bg-off" id="team">
+  <div class="container">
+    <div class="section-eyebrow">The family</div>
+    <h2 class="section-title">Our team</h2>
+    <p class="section-sub">A family micro-agency operating across two countries. Everyone learns, everyone earns.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="team-avatar av-founder">MB</div>
+          <div class="team-name">Founder</div>
+          <div class="team-role">Strategist · client acquisition · quality control · all final decisions</div>
+          <span class="team-region tr-all">All regions</span>
+        </div>
+        <div class="team-card-body">
+          <ul class="team-tasks">
+            <li>Strategy & pricing</li>
+            <li>Client onboarding</li>
+            <li>Team coordination</li>
+            <li>International expansion</li>
+            <li>Klaviyo & email marketing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="team-avatar av-ph">TM</div>
+          <div class="team-name">Tamara</div>
+          <div class="team-role">SEO specialist · account manager</div>
+          <span class="team-region tr-ph">Philippines + Eastern Europe</span>
+        </div>
+        <div class="team-card-body">
+          <ul class="team-tasks">
+            <li>Google Business optimization</li>
+            <li>Local SEO & keywords</li>
+            <li>Google Posts + reviews</li>
+            <li>Carrd website builds</li>
+            <li>Monthly client reports</li>
+          </ul>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="team-avatar av-ph">JA</div>
+          <div class="team-name">Jasmine</div>
+          <div class="team-role">Graphics & video editor</div>
+          <span class="team-region tr-ph">Philippines + Southeast Asia</span>
+        </div>
+        <div class="team-card-body">
+          <ul class="team-tasks">
+            <li>Canva graphics & branding</li>
+            <li>Photo optimization</li>
+            <li>Short video reels</li>
+            <li>Before/after case studies</li>
+            <li>Social media assets</li>
+          </ul>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="team-avatar av-au">DV</div>
+          <div class="team-name">David</div>
+          <div class="team-role">Sales lead · admin & finance</div>
+          <span class="team-region tr-au">Australia + Oceania</span>
+        </div>
+        <div class="team-card-body">
+          <ul class="team-tasks">
+            <li>Prospect & close AU clients</li>
+            <li>Receive AUD payments</li>
+            <li>Invoice management</li>
+            <li>ABN & business compliance</li>
+            <li>AU market research</li>
+          </ul>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="team-avatar av-au">JB</div>
+          <div class="team-name">Jacob</div>
+          <div class="team-role">Graphics & video editor</div>
+          <span class="team-region tr-au">Australia + Oceania</span>
+        </div>
+        <div class="team-card-body">
+          <ul class="team-tasks">
+            <li>Visuals for AU clients</li>
+            <li>Social media content</li>
+            <li>Google Business photo sets</li>
+            <li>Promo videos & reels</li>
+            <li>Brand assets AU market</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="bg-white" id="services">
+  <div class="container">
+    <div class="section-eyebrow">What we sell</div>
+    <h2 class="section-title">Service packages</h2>
+    <p class="section-sub">Start every client with the Starter package. Build confidence, document results, move them up.</p>
+    <div class="pkg-grid">
+      <div class="pkg-card featured">
+        <div class="pkg-featured-badge">Start here</div>
+        <div class="pkg-name">Starter Visibility</div>
+        <div class="pkg-price">₱8,000–₱12,000</div>
+        <div class="pkg-delivery">Delivery: 2–3 days</div>
+        <ul class="pkg-items">
+          <li>Google Business optimization</li>
+          <li>Business description + keywords</li>
+          <li>Photo optimization</li>
+          <li>Review response setup</li>
+          <li>Basic Carrd website</li>
+          <li>Google Maps integration</li>
+        </ul>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Growth Package</div>
+        <div class="pkg-price">₱15,000–₱20,000</div>
+        <div class="pkg-delivery">Delivery: 4–5 days</div>
+        <ul class="pkg-items">
+          <li>Everything in Starter</li>
+          <li>Competitor review analysis</li>
+          <li>Review response templates</li>
+          <li>10 SEO keyword improvements</li>
+          <li>Google Posts setup</li>
+          <li>Optimized photo gallery</li>
+        </ul>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Premium</div>
+        <div class="pkg-price">₱30,000+</div>
+        <div class="pkg-delivery">Delivery: 1–2 weeks</div>
+        <ul class="pkg-items">
+          <li>Full multi-page website</li>
+          <li>SEO foundation</li>
+          <li>Branding refresh</li>
+          <li>Monthly maintenance</li>
+          <li>Google Ads setup</li>
+          <li>Social media integration</li>
+        </ul>
+      </div>
+    </div>
+    <div style="background:var(--off);border-radius:10px;padding:.85rem 1.1rem;margin-top:1rem;font-size:.78rem;color:var(--muted);line-height:1.7">
+      <strong style="color:var(--navy)">AU pricing:</strong> AUD equivalent invoiced by David. AUD $350–$500 Starter · AUD $650–$850 Growth · AUD $1,200+ Premium. All invoiced via Invoice Ninja, received in David's Wise account.
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section class="bg-off" id="markets">
+  <div class="container">
+    <div class="section-eyebrow">Where we work</div>
+    <h2 class="section-title">Our markets</h2>
+    <p class="section-sub">Local first, then nationwide, then international. Same service, different flags.</p>
+
+    <div style="font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin-bottom:.65rem">🇵🇭 Philippines — now</div>
+    <div class="markets-grid" style="margin-bottom:1.5rem">
+      <div class="market-card priority"><div class="market-flag">☕</div><div class="market-name">Tagaytay</div><div class="market-note">Home base. High tourism, cafés, B&Bs, spas with zero Google presence</div><span class="market-tag mt-now">Starting now</span></div>
+      <div class="market-card"><div class="market-flag">🏔️</div><div class="market-name">Baguio</div><div class="market-note">Pension houses, cafés, souvenir shops — high volume underserved</div><span class="market-tag mt-soon">Month 2</span></div>
+      <div class="market-card"><div class="market-flag">🏄</div><div class="market-name">Siargao</div><div class="market-note">Surf scene exploding — most resorts have no website at all</div><span class="market-tag mt-soon">Month 2</span></div>
+      <div class="market-card"><div class="market-flag">🌺</div><div class="market-name">Palawan</div><div class="market-note">World-class tourism, small operators completely invisible online</div><span class="market-tag mt-soon">Month 3</span></div>
+      <div class="market-card"><div class="market-flag">🐠</div><div class="market-name">Bohol</div><div class="market-note">Eco-resorts with zero SEO near Chocolate Hills</div><span class="market-tag mt-soon">Month 3</span></div>
+      <div class="market-card"><div class="market-flag">🌊</div><div class="market-name">La Union</div><div class="market-note">Surf + foodie café scene growing fast</div><span class="market-tag mt-soon">Month 3</span></div>
+    </div>
+
+    <div style="font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin-bottom:.65rem">🇦🇺 Australia — David leads</div>
+    <div class="markets-grid" style="margin-bottom:1.5rem">
+      <div class="market-card priority"><div class="market-flag">☕</div><div class="market-name">Cafés & restaurants</div><div class="market-note">AU small business pays in AUD — stronger currency, real budgets</div><span class="market-tag mt-soon">Month 2</span></div>
+      <div class="market-card"><div class="market-flag">🏨</div><div class="market-name">Tourism operators</div><div class="market-note">B&Bs, small hotels, tour guides with poor Google presence</div><span class="market-tag mt-soon">Month 2</span></div>
+      <div class="market-card"><div class="market-flag">🔧</div><div class="market-name">Trades & local services</div><div class="market-note">Plumbers, electricians — high value, terrible online presence</div><span class="market-tag mt-later">Month 3</span></div>
+    </div>
+
+    <div style="font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);margin-bottom:.65rem">🌍 International — from month 4</div>
+    <div class="markets-grid">
+      <div class="market-card priority"><div class="market-flag">🇦🇲</div><div class="market-name">Armenia</div><div class="market-note">Yerevan boutique hotels, Lake Sevan resorts — ties to residency goal</div><span class="market-tag mt-priority">Priority</span></div>
+      <div class="market-card priority"><div class="market-flag">🇬🇪</div><div class="market-name">Georgia</div><div class="market-note">Tbilisi + wine country — tiny guesthouses invisible online</div><span class="market-tag mt-priority">Priority</span></div>
+      <div class="market-card"><div class="market-flag">🇦🇱</div><div class="market-name">Albania</div><div class="market-note">Riviera growing fast — small hotels rely only on Booking.com</div><span class="market-tag mt-later">Month 5</span></div>
+      <div class="market-card"><div class="market-flag">🇻🇳</div><div class="market-name">Vietnam</div><div class="market-note">Hoi An, Ha Long — homestays with poor digital footprint</div><span class="market-tag mt-later">Month 5</span></div>
+      <div class="market-card"><div class="market-flag">🇮🇩</div><div class="market-name">Indonesia</div><div class="market-note">Bali — thousands of tiny villas and warungs underserved</div><span class="market-tag mt-later">Month 6</span></div>
+      <div class="market-card"><div class="market-flag">🇵🇪</div><div class="market-name">Peru</div><div class="market-note">Cusco eco-lodges with near-zero online presence</div><span class="market-tag mt-later">Month 6</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCOME -->
+<section class="bg-white" id="income">
+  <div class="container">
+    <div class="section-eyebrow">Financial targets</div>
+    <h2 class="section-title">Income roadmap</h2>
+    <p class="section-sub">Live rate: AUD $1 = ₱41.59 &nbsp;·&nbsp; Target: $3,000 USD/month combined by October 2026</p>
+    <div style="overflow-x:auto">
+    <table class="income-table">
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>🇵🇭 Philippines</th>
+          <th>🇦🇺 Australia (AUD)</th>
+          <th>🇦🇺 AU in PHP</th>
+          <th>Combined PHP</th>
+          <th>USD equiv.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="month">April 2026</td>
+          <td class="ph-val">₱5k–₱20k</td>
+          <td class="au-val">AUD $0</td>
+          <td>₱0</td>
+          <td class="total-val">₱5k–₱20k</td>
+          <td class="usd-val">~$87–$348</td>
+        </tr>
+        <tr>
+          <td class="month">May–June</td>
+          <td class="ph-val">₱40k–₱60k</td>
+          <td class="au-val">AUD $500–$1,500</td>
+          <td>₱20k–₱62k</td>
+          <td class="total-val">₱60k–₱122k</td>
+          <td class="usd-val">~$1,045–$2,125</td>
+        </tr>
+        <tr>
+          <td class="month">Jul–Sep</td>
+          <td class="ph-val">₱60k–₱100k</td>
+          <td class="au-val">AUD $1,500–$2,500</td>
+          <td>₱62k–₱104k</td>
+          <td class="total-val">₱122k–₱204k</td>
+          <td class="usd-val">~$2,125–$3,550</td>
+        </tr>
+        <tr class="highlight">
+          <td class="month">October 2026 ★</td>
+          <td class="ph-val">₱80k–₱100k</td>
+          <td class="au-val">AUD $1,800–$2,500</td>
+          <td>₱74k–₱104k</td>
+          <td class="total-val">₱154k–₱204k</td>
+          <td class="usd-val">~$2,700–$3,550</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div style="background:var(--gold-pale);border:1px solid rgba(201,147,58,0.4);border-radius:10px;padding:.85rem 1.1rem;margin-top:1rem;font-size:.78rem;color:var(--text);line-height:1.7">
+      ★ <strong>October target</strong> — stable ₱172,000+/month combined = Armenia business residency application ready. Spain DNV requires €2,849/month (recommended €3,000+). Both visas reachable from the same income base.
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="bg-off">
+  <div class="container">
+    <div class="section-eyebrow">Our toolkit</div>
+    <h2 class="section-title">Tools we use</h2>
+    <p class="section-sub">Mostly free. Total paid cost to launch: ₱1,700.</p>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-icon ti-free">N</div><div class="tool-info"><div class="tool-name">Notion</div><div class="tool-desc">Team hub, tasks, client notes</div><span class="tool-cost tc-free">Free</span></div></div>
+      <div class="tool-card"><div class="tool-icon ti-paid">Ca</div><div class="tool-info"><div class="tool-name">Carrd Pro</div><div class="tool-desc">Client websites, portfolio</div><span class="tool-cost tc-paid">$19/yr</span></div></div>
+      <div class="tool-card"><div class="tool-icon ti-free">G</div><div class="tool-info"><div class="tool-name">Google Business</div><div class="tool-desc">Core service delivery tool</div><span class="tool-cost tc-free">Free</span></div></div>
+      <div class="tool-card"><div class="tool-icon ti-free">Cv</div><div class="tool-info"><div class="tool-name">Canva</div><div class="tool-desc">Graphics + video — Jasmine & Jacob</div><span class="tool-cost tc-free">Already have</span></div></div>
+      <div class="tool-card"><div class="tool-icon ti-blue">Kl</div><div class="tool-info"><div class="tool-name">Klaviyo</div><div class="tool-desc">Email marketing — learning now</div><span class="tool-cost tc-free">Free to 250</span></div></div>
+      <div class="tool-card"><div class="tool-icon ti-free">IN</div><div class="tool-info"><div class="tool-name">Invoice Ninja</div><div class="tool-desc">AUD + PHP invoicing, both branches</div><span class="tool-cost tc-free">Free to 20 clients</span></div></div>
+      <div class="tool-card"><div class="tool-icon ti-blue">Wi</div><div class="tool-info"><div class="tool-name">Wise Business</div><div class="tool-desc">Receive AUD, convert to PHP</div><span class="tool-cost tc-free">Free (small fees)</span></div></div>
+      <div class="tool-card"><div class="tool-icon ti-free">Tr</div><div class="tool-info"><div class="tool-name">Trello</div><div class="tool-desc">Client job board — whole team</div><span class="tool-cost tc-free">Free</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISAS -->
+<section class="bg-white" id="visas">
+  <div class="container">
+    <div class="section-eyebrow">The bigger goal</div>
+    <h2 class="section-title">Visa pathways</h2>
+    <p class="section-sub">This business is the vehicle. These are the destinations.</p>
+    <div class="visa-grid">
+      <div class="visa-card armenia">
+        <div class="visa-flag">🇦🇲</div>
+        <div class="visa-name">Armenia Temporary Business Residency</div>
+        <div class="visa-type">Business registration-based — not income threshold</div>
+        <div class="visa-req-label">Requirements</div>
+        <ul class="visa-reqs">
+          <li>Active registered business (DTI PH + ABN AU qualifies)</li>
+          <li>Proof of business activity — client invoices, contracts</li>
+          <li>Local Armenian business address or entity</li>
+          <li>Stable income to support yourself there</li>
+        </ul>
+        <div class="visa-deadline">
+          <span class="vd-label">File by</span>
+          <span class="vd-val">November 2026</span>
+        </div>
+      </div>
+      <div class="visa-card spain">
+        <div class="visa-flag">🇪🇸</div>
+        <div class="visa-name">Spain Digital Nomad Visa</div>
+        <div class="visa-type">Income-based — remote work for non-Spanish clients</div>
+        <div class="visa-req-label">Requirements</div>
+        <ul class="visa-reqs">
+          <li>Minimum €2,849/month gross (single applicant, 2026)</li>
+          <li>Recommended: show €3,000+/month for safe approval</li>
+          <li>Higher if bringing dependents (+€1,070 per adult)</li>
+          <li>University degree or 3 years professional experience</li>
+          <li>80%+ income from outside Spain</li>
+          <li>Health insurance valid in Spain</li>
+        </ul>
+        <div class="visa-deadline">
+          <span class="vd-label">Target</span>
+          <span class="vd-val">2027 application</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Liberties Digital Marketing Solutions</div>
+  <div class="footer-tag">Helping local businesses get found online</div>
+  <div class="footer-mission">This is a family business. Everyone who contributes earns. Everyone who learns grows. We are building this together — for stability, for freedom, for Armenia, for Australia, for each other.</div>
+  <div class="footer-note">Philippines · Australia · The World &nbsp;·&nbsp; Est. 2026</div>
+</footer>
+
+</body>
+</html>
